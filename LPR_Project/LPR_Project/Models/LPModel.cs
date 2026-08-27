@@ -57,20 +57,22 @@ namespace LinearProgrammingSolver
         }
     }
 
-    public class Constraint
-    {
-        public double[] Coefficients { get; set; } = Array.Empty<double>();
-        public Relation Rel { get; set; }
-        public double RHS { get; set; }
+     public class Constraint
+ {
+     public double[] Coefficients { get; set; } = Array.Empty<double>();
+     public Relation Rel { get; set; } // Added this line this:)
+     public double RHS { get; set; }
+     public int VariableIndex { get; set; } // Added this for branch constraints:)
 
-        public Constraint Clone()
-        {
-            return new Constraint
-            {
-                Coefficients = (double[])this.Coefficients.Clone(),
-                Rel = this.Rel,
-                RHS = this.RHS
-            };
-        }
-    }
+     public Constraint Clone()
+     {
+         return new Constraint
+         {
+             Coefficients = (double[])this.Coefficients.Clone(),
+             Rel = this.Rel,
+             RHS = this.RHS,
+             VariableIndex = this.VariableIndex
+         };
+     }
+ }
 }
