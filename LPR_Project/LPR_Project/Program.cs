@@ -11,6 +11,9 @@ namespace LinearProgrammingSolver
     {
         static void Main(string[] args)
         {
+            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
+
             Console.Title = "LPR381 Linear & Integer Programming Solver";
 
             while (true)
@@ -93,19 +96,21 @@ namespace LinearProgrammingSolver
                 Console.WriteLine("3. Branch & Bound Simplex Algorithm");
                 Console.WriteLine("4. Cutting Plane Algorithm (Gomory Cuts)");
                 Console.WriteLine("5. Branch & Bound Knapsack Algorithm");
-                Console.WriteLine("6. Return / Load Another Model");
-                Console.Write("Select an option (1-6): ");
+                Console.WriteLine("6. Duality Analysis");
+                Console.WriteLine("7. Return / Load Another Model");
+                Console.Write("Select an option (1-7): ");
 
                 string? choice = Console.ReadLine()?.Trim();
-                if (choice == "6") break;
+                if (choice == "7") break;
 
                 ISolver solver = choice switch
                 {
                     "1" => new SimplexSolver(),
                     "2" => new RevisedSimplexSolver(),
                     //"3" => new BranchAndBoundSimplexSolver(), 
-                    //"4" => new CuttingPlaneSolver(),                  Eliminate "//" after solver has been done
+                    "4" => new CuttingPlaneSolver(),
                     //"5" => new KnapsackBBSolver(),
+                    "6" => new DualitySolver(),
                     _ => throw new Exception("Invalid selection")
                 };
 
@@ -118,6 +123,7 @@ namespace LinearProgrammingSolver
                     "3" => AlgorithmType.BranchAndBoundSimplex,
                     "4" => AlgorithmType.CuttingPlane,
                     "5" => AlgorithmType.BranchAndBoundKnapsack,
+                    "6" => AlgorithmType.None,
                     _ => AlgorithmType.None
                 };
 

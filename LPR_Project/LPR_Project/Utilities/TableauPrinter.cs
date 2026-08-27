@@ -23,7 +23,7 @@ namespace LinearProgrammingSolver
                 sb.Append(string.Format("{0,-8}", bName));
                 for (int j = 0; j < cols; j++)
                 {
-                    sb.Append(string.Format("{0,10:F3}", tableau[i, j]));
+                    sb.Append(string.Format("{0,10}", NumberFormatter.Format(tableau[i, j])));
                 }
                 sb.AppendLine();
             }

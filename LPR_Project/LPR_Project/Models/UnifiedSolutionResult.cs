@@ -34,6 +34,7 @@ namespace LinearProgrammingSolver
         //Cutting Plane
         public List<Cut> GeneratedCuts { get; set; } = new List<Cut>();
         public int TotalIterations { get; set; }
+        public double LPRelaxationObjective { get; set; }
 
         //Knapsack
         public List<int> SelectedItems { get; set; } = new List<int>();
@@ -54,15 +55,21 @@ namespace LinearProgrammingSolver
             if (IsOptimal)
             {
                 Console.WriteLine($"✓ Status: OPTIMAL");
-                Console.WriteLine($"  Objective Value (Z*) = {OptimalValue:F3}");
+                Console.WriteLine($"  Objective Value (Z*) = {NumberFormatter.Format(OptimalValue)}");
 
                 Console.WriteLine($"\n  Decision Variables:");
                 for (int i = 0; i < VariableValues.Length; i++)
                 {
                     string displayValue = IsIntegerSolution && IntegerVariableValues.Length > i
                         ? IntegerVariableValues[i].ToString()
-                        : $"{VariableValues[i]:F3}";
+                        : NumberFormatter.Format(VariableValues[i]);
                     Console.WriteLine($"    x{i + 1} = {displayValue}");
+                }
+
+                if (AlgorithmUsed == AlgorithmType.CuttingPlane)
+                {
+                    Console.WriteLine($"\n  LP Relaxation Objective: {NumberFormatter.Format(LPRelaxationObjective)}");
+                    Console.WriteLine($"  Integer Objective: {NumberFormatter.Format(OptimalValue)}");
                 }
 
                 if (ShadowPrices.Length > 0)
@@ -70,7 +77,7 @@ namespace LinearProgrammingSolver
                     Console.WriteLine($"\n  Shadow Prices:");
                     for (int i = 0; i < ShadowPrices.Length; i++)
                     {
-                        Console.WriteLine($"    y{i + 1} = {ShadowPrices[i]:F3}");
+                        Console.WriteLine($"    y{i + 1} = {NumberFormatter.Format(ShadowPrices[i])}");
                     }
                 }
 
@@ -79,7 +86,12 @@ namespace LinearProgrammingSolver
                     Console.WriteLine($"\n  ✓ Solution is INTEGER (optimal for IP)");
                 }
 
-                if (GeneratedCuts.Count > 0)
+                if (AlgorithmUsed == AlgorithmType.CuttingPlane)
+                {
+                    Console.WriteLine($"\n  Cutting Plane Information:");
+                    Console.WriteLine($"    Total Gomory Cuts Generated: {GeneratedCuts.Count}");
+                }
+                else if (GeneratedCuts.Count > 0)
                 {
                     Console.WriteLine($"\n  Cutting Plane Information:");
                     Console.WriteLine($"    Total Cuts Generated: {GeneratedCuts.Count}");
@@ -89,14 +101,14 @@ namespace LinearProgrammingSolver
                 {
                     Console.WriteLine($"\n  Branch & Bound Information:");
                     Console.WriteLine($"    Nodes Explored: {NodesExplored}");
-                    Console.WriteLine($"    Best Bound: {BestBound:F3}");
+                    Console.WriteLine($"    Best Bound: {NumberFormatter.Format(BestBound)}");
                 }
 
                 if (SelectedItems.Count > 0)
                 {
                     Console.WriteLine($"\n  Knapsack Solution:");
                     Console.WriteLine($"    Selected Items: {string.Join(", ", SelectedItems)}");
-                    Console.WriteLine($"    Total Weight: {TotalWeight:F3}");
+                    Console.WriteLine($"    Total Weight: {NumberFormatter.Format(TotalWeight)}");
                 }
             }
             else if (IsUnbounded)
@@ -137,7 +149,7 @@ namespace LinearProgrammingSolver
                 Console.Write($"{label,6}");
                 for (int j = 0; j < cols; j++)
                 {
-                    Console.Write($"{FinalTableau[i, j],10:F3}");
+                    Console.Write($"{NumberFormatter.Format(FinalTableau[i, j]),10}");
                 }
                 Console.WriteLine();
             }
@@ -153,7 +165,7 @@ namespace LinearProgrammingSolver
 
             foreach (var node in BranchNodes)
             {
-                Console.WriteLine($"  {node.NodeId,6} {node.ParentId,6} {node.ObjectiveValue,10:F3} " +
+                Console.WriteLine($"  {node.NodeId,6} {node.ParentId,6} {NumberFormatter.Format(node.ObjectiveValue),10} " +
                     $"{(node.IsIntegerSolution ? "Yes" : "No"),8} " +
                     $"{(node.IsFathomed ? "Yes" : "No"),10} " +
                     $"{node.BranchingVariable,12}");
@@ -202,8 +214,8 @@ namespace LinearProgrammingSolver
 
         public override string ToString()
         {
-            string coeffStr = string.Join(" + ", Coefficients.Select((c, i) => $"{c:F3}x{i + 1}"));
-            return $"{coeffStr} <= {RHS:F3}";
+            string coeffStr = string.Join(" + ", Coefficients.Select((c, i) => $"{NumberFormatter.Format(c)}x{i + 1}"));
+            return $"{coeffStr} <= {NumberFormatter.Format(RHS)}";
         }
     }
 }
