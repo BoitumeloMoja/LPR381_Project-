@@ -107,9 +107,9 @@ namespace LinearProgrammingSolver
                 {
                     "1" => new SimplexSolver(),
                     "2" => new RevisedSimplexSolver(),
-                    //"3" => new BranchAndBoundSimplexSolver(), 
+                    "3" => new BranchAndBoundSimplexSolver(), 
                     "4" => new CuttingPlaneSolver(),
-                    //"5" => new KnapsackBBSolver(),
+                    "5" => new KnapsackBBSolver(),
                     "6" => new DualitySolver(),
                     _ => throw new Exception("Invalid selection")
                 };
